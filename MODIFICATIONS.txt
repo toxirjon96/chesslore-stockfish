@@ -1,0 +1,33 @@
+Stockfish 18 — modified by CHESSLORE
+
+ChessLore includes the Stockfish chess engine (https://stockfishchess.org),
+Copyright (C) 2004-2026 The Stockfish developers (see AUTHORS in the
+upstream sources, https://github.com/official-stockfish/Stockfish).
+Stockfish is free software under the GNU General Public License, version 3
+(GPL-3.0); the full licence text is shown with the "stockfish" package in
+this list.
+
+The Stockfish sources in ChessLore were modified. Each change is marked
+"CHESSLORE PATCH" in the source code.
+
+2026-11-29 — optional big network (size-02):
+  * nnue/network.cpp: a build flag (CHESSLORE_NO_EMBEDDED_BIG_NET) embeds
+    only the small NNUE network; the big one is then loaded at run time
+    with the EvalFile option. A network records whether its parameters
+    were loaded. A failed reload keeps the network already loaded instead
+    of ending the program.
+  * nnue/network.h: the "loaded" flag and its accessor.
+  * evaluate.cpp / evaluate.h: without a loaded big network, or with the
+    new option ChessLoreSmallNetOnly, every position is evaluated by the
+    small network. With the big network loaded and the option off, the
+    evaluation is unchanged.
+  * engine.cpp: the ChessLoreSmallNetOnly option; a missing big network is
+    reported instead of ending the program (the engine runs inside the
+    app's process).
+
+Earlier changes (the FFI bridge, the stockfish_engine_main entry point and
+the per-platform builds) are described in stockfish_local/README.md.
+
+The complete corresponding source code of the engine as shipped, with
+these modifications and the build files, is published at:
+https://github.com/toxirjon96/chesslore-stockfish

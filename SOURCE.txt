@@ -1,0 +1,1 @@
+Exported from ChessLore commit 8e07945561040107ebe40528c3751e2346ac0c26 (2026-12-02), app version 1.0.0+1.
